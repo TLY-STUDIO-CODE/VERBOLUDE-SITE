@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LE VERBOLUDE | Philosophie, Littérature et Espoir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/logo.jpeg" alt="Logo LE VERBOLUDE" class="site-logo">
+            <h1>LE VERBOLUDE</h1>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#citations">La Vallée des Mots</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h2>La Vallée des Mots et des Verbes</h2>
+                <p>Où la Philosophie, la Littérature et la Parole Divine se rencontrent pour éclairer votre chemin et affirmer votre essence profonde.</p>
+                <a href="#citations" class="cta-button">Découvrir les Paroles</a>
+            </div>
+        </section>
+
+        <section id="citations" class="citations-section">
+            <h2 class="section-title">Paroles pour l'Espoir</h2>
+            <div class="citation-display-container">
+                </div>
+            <button id="next-citation-btn" class="cta-button">Prochaine Parole</button>
+        </section>
+
+        <section id="apropos" class="about-section">
+            <h2 class="section-title">Notre Essence</h2>
+            <p>LE VERBOLUDE est plus qu'une page ; c'est un espace sacré dédié à l'art littéraire sous toutes ses formes : philosophie, poèmes, slam et parole divine. Notre mission est de forger une force intérieure inébranlable en offrant des mots qui agissent comme une lampe à vos pieds, transformant l'ordinaire en extraordinaire.</p>
+            <p>Chaque citation est une invitation à la conscience, à la compassion et à l'action pure. Rejoignez-nous dans cette quête de la vérité et de la joie authentique.</p>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Laissez-nous un mot</h2>
+            <form id="contact-form" action="https://formspree.io/f/movgnlna" method="POST" class="contact-form">
+                <p id="form-status" class="hidden"></p>
+
+                <div class="form-group">
+                    <label for="name">Votre Nom :</label>
+                    <input type="text" id="name" name="Nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Votre Email :</label>
+                    <input type="email" id="email" name="Email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Votre Message :</label>
+                    <textarea id="message" name="Message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="cta-button submit-button">Envoyer le Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 LE VERBOLUDE. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#">Facebook</a> | <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

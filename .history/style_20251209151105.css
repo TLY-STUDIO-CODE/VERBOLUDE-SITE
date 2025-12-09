@@ -1,0 +1,423 @@
+/* Réinitialisation de base */
+:root {
+    --primary-color: #9C3333; /* Rouge Brique/Bourgogne - Classique et Élégant */
+    --secondary-color: #333333; /* Gris foncé pour le texte principal */
+    --background-light: #F8F8F8; /* Gris très clair pour le fond des sections */
+    --text-dark: #2A2A2A;
+    --font-heading: 'Playfair Display', serif; /* Plus élégant pour les titres */
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7; /* Légèrement augmenté pour la lisibilité */
+    color: var(--text-dark);
+    background-color: #fff;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* 🧱 Conteneurs et Sections */
+main {
+    padding-top: 70px; /* Ajusté pour l'en-tête de 70px */
+}
+
+section {
+    padding: 100px 5%; /* Padding plus généreux */
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 3em; /* Titre plus grand */
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 60px;
+    font-weight: 900; /* Plus impactant */
+}
+
+.section-title::after {
+    content: '...'; /* Remplacé la ligne par des points pour un effet littéraire */
+    display: block;
+    font-family: serif;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    margin: 10px auto 0;
+    letter-spacing: 5px;
+}
+
+/* 💻 En-tête et Navigation */
+.header {
+    background-color: #fff;
+    border-bottom: 2px solid var(--primary-color); /* Ligne plus visible */
+    padding: 10px 5%;
+    height: 70px; /* Hauteur fixe */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Légère ombre */
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.site-logo {
+    width: 45px;
+    height: 45px;
+    margin-right: 12px;
+}
+
+.logo-container h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--secondary-color);
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu ul li a {
+    color: var(--secondary-color);
+    margin-left: 25px;
+    font-weight: 400;
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 3px;
+}
+
+.nav-menu ul li a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.social-icon-li {
+    margin-left: 15px;
+}
+
+.social-icon-li a {
+    font-size: 1.2em;
+}
+
+/* 🦸 Hero Section (Accueil) */
+.hero {
+    max-width: 100%; 
+    padding: 0; 
+    margin: 0; 
+    background: url('images/PDC.jpg') no-repeat center center/cover; 
+    height: 90vh; /* Légèrement réduit */
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    background: rgba(42, 42, 42, 0.75); /* Overlay plus sombre pour lisibilité */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.3); 
+    border-radius: 15px;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px); 
+    max-width: 900px; 
+    width: 90%;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.hero-content h2 {
+    font-size: 4.5em;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 50px;
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* 🎨 Boutons CTA */
+.cta-button {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 30px; /* Bord arrondi */
+    transition: all 0.4s ease;
+}
+
+.primary-cta {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 2px solid var(--primary-color);
+}
+
+.primary-cta:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(156, 51, 51, 0.4);
+}
+
+.secondary-cta {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: 2px solid var(--secondary-color);
+}
+
+.secondary-cta:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* 🖼️ Section Citations */
+.citations-section {
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.citation-display-container {
+    height: auto; 
+    min-height: 650px; /* Augmenté pour l'impact visuel */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+    perspective: 1000px; /* Pour l'effet 3D potentiel */
+}
+
+.citation-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); /* Ombre plus marquée */
+    max-width: 90%;
+    width: 700px; /* Taille ciblée pour la carte */
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    position: absolute; /* Permet la superposition pour la transition */
+}
+
+.citation-card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.citation-card img {
+    width: 100%; 
+    height: auto;
+    display: block; 
+    object-fit: contain; 
+    border-radius: 15px; 
+}
+
+/* 👤 Section À Propos */
+.about-section {
+    background-color: #fff;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Texte 2/3, Image 1/3 */
+    gap: 50px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about-text p {
+    margin: 20px 0;
+    text-align: justify;
+    font-size: 1.15em;
+    font-weight: 300;
+}
+
+.about-image {
+    text-align: center;
+}
+
+.essence-img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 📧 Formulaire de Contact */
+.contact-section {
+    background-color: var(--background-light);
+}
+
+.contact-form {
+    max-width: 650px;
+    padding: 40px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+}
+
+.form-group label {
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    border: 1px solid #ccc;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(156, 51, 51, 0.3);
+    outline: none;
+}
+
+.submit-button {
+    border-radius: 5px;
+}
+
+#form-status {
+    /* Style amélioré pour les messages d'état */
+    font-size: 1em;
+    font-weight: 700;
+}
+
+.success {
+    background-color: #e6f7ee;
+    color: #387038;
+}
+
+.error {
+    background-color: #fcebeb;
+    color: #a94442;
+}
+
+/* 🦶 Pied de Page */
+.footer {
+    background-color: var(--secondary-color);
+    color: #bbb;
+    padding: 30px 5%;
+}
+
+.social-links-footer {
+    margin: 15px 0;
+}
+
+.social-links-footer a {
+    color: #fff;
+    font-size: 1.5em;
+    margin: 0 15px;
+    opacity: 0.8;
+}
+
+.social-links-footer a:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.signature {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: 0.85em;
+    color: #999;
+}
+
+
+/* 📱 Media Queries pour la réactivité */
+@media (max-width: 900px) {
+    .hero-content h2 {
+        font-size: 3.5em;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr; /* Disposition en colonne */
+    }
+
+    .about-image {
+        order: -1; /* Place l'image avant le texte sur mobile */
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: auto;
+    }
+
+    .nav-menu ul {
+        display: none; /* Masquer la navigation par défaut sur mobile */
+    }
+
+    /* Pour un site minimaliste, on laisse la navigation en bas */
+    .header:hover .nav-menu ul,
+    .header:focus-within .nav-menu ul {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        background-color: #fff;
+    }
+
+    .nav-menu ul li {
+        margin: 5px 0;
+    }
+
+    .nav-menu ul li a {
+        margin: 0;
+        display: block;
+        padding: 5px 0;
+    }
+
+    .hero {
+        height: 70vh; 
+    }
+    
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-content p {
+        font-size: 1.1em;
+    }
+
+    .section-title {
+        font-size: 2.5em;
+    }
+}

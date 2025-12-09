@@ -1,0 +1,342 @@
+/* Réinitialisation de base */
+:root {
+    --primary-color: #A52A2A; /* Marron/Rouge pour l'accentuation (couleur de "Philosophie") */
+    --secondary-color: #333;
+    --background-light: #f9f9f9;
+    --text-dark: #222;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: #fff;
+    scroll-behavior: smooth;
+}
+
+/* 🧱 Conteneurs et Sections */
+main {
+    padding-top: 80px; /* Espace pour l'en-tête fixe */
+}
+
+section {
+    padding: 80px 5%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+}
+
+/* 💻 En-tête et Navigation */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.site-logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.logo-container h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu ul li a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* 🦸 Hero Section (Accueil) */
+.hero {
+    /* Utilisation de la nouvelle image PDC.jpg */
+    background: url('images/PDC.jpg') no-repeat center center/cover; 
+    height: 85vh; /* Augmenter légèrement la hauteur pour plus d'impact */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    padding: 0;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Assombrissement plus fort pour la lisibilité sur l'image colorée */
+    background: rgba(0, 0, 0, 0.6); 
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.4); /* Léger fond pour le texte */
+    border-radius: 10px;
+    backdrop-filter: blur(2px); /* Effet de flou léger pour la modernité */
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.hero-content h2 {
+    font-family: var(--font-heading);
+    font-size: 4em; /* Texte plus grand */
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+}
+
+.hero-content p {
+    font-size: 1.3em; /* Texte plus grand */
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+}
+
+/* 🎨 Bouton CTA */
+.cta-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* 🖼️ Section Citations */
+.citations-section {
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.citation-display-container {
+    height: 400px; /* Hauteur fixe pour le conteneur */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+.citation-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    max-width: 800px;
+    width: 100%;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.citation-card.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.citation-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* 👤 Section À Propos */
+.about-section p {
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/* 📧 Formulaire de Contact */
+.contact-section {
+    background-color: #fff;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: var(--background-light);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: var(--font-body);
+}
+
+.submit-button {
+    width: 100%;
+    border: none;
+}
+
+#form-status {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.hidden {
+    display: none;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* 🦶 Pied de Page */
+.footer {
+    background-color: var(--secondary-color);
+    color: #fff;
+    text-align: center;
+    padding: 20px 5%;
+    font-size: 0.9em;
+}
+
+.footer .social-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.footer .social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 📱 Media Queries pour la réactivité */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        padding: 15px 5%;
+        position: static;
+    }
+
+    main {
+        padding-top: 0;
+    }
+
+    .nav-menu ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-menu ul li a {
+        margin: 5px 10px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    .section-title {
+        font-size: 2em;
+    }
+}
